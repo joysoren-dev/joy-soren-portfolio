@@ -426,53 +426,169 @@ export const projectsData: ProjectData[] = [
   },
 ];
 
+export type BlogCategory = "Full-Stack Engineering" | "Digital Marketing & SEO";
+
+export interface BlogSection {
+  heading: string;
+  body: string;
+}
+
 export interface BlogPost {
   id: string;
   slug: string;
+  category: BlogCategory;
   title: string;
+  metaDescription: string;
   excerpt: string;
-  date: string;
+  publishedAt: string;
   readTime: string;
   tags: string[];
-  status: "In Progress" | "Case Study Coming Soon" | "Planned";
+  sections: BlogSection[];
+  keyTakeaway: string;
+  relatedSlugs: string[];
 }
 
 export const blogPosts: BlogPost[] = [
   {
-    id: "nextjs-cro-architecture",
-    slug: "nextjs-cro-architecture",
+    id: "mentorlagbe-role-dashboards-stripe",
+    slug: "mentorlagbe-role-dashboards-stripe",
+    category: "Full-Stack Engineering",
     title:
-      "Engineering for Conversion: How to Architect Next.js Web Apps that Actually Sell",
+      "Architecting Role-Based Dashboards & Stripe Checkout in Next.js: Lessons from MentorLagbe",
+    metaDescription:
+      "A practical architectural breakdown of building role-based learner and mentor dashboards alongside reliable Stripe payment flows in Next.js.",
     excerpt:
-      "Most engineering tutorials focus only on bundle size. Here is how we blend Server Components, zero-layout-shift UI, and cognitive psychology to boost user conversion rates by 40%.",
-    date: "Late 2026",
-    readTime: "7 min read",
-    tags: ["Next.js", "CRO", "Performance", "Web Architecture"],
-    status: "Case Study Coming Soon",
+      "Multi-role applications break down quickly when permissions and payment states are scattered across UI components. Here is how I structured clear role boundaries and predictable Stripe checkout flows in MentorLagbe.",
+    publishedAt: "November 20, 2026",
+    readTime: "6 min read",
+    tags: ["Next.js", "Role-Based Access", "Stripe", "TypeScript"],
+    sections: [
+      {
+        heading: "1. Separating Role Permissions at the Boundary",
+        body: "When building a tuition and mentoring marketplace like MentorLagbe, students and mentors share the same domain entities—sessions, schedules, and reviews—but interact with completely different workflows. Instead of scattering conditional checks inside every button, separating dashboard layouts and route guards by user role keeps components readable and prevents accidental privilege leaks.",
+      },
+      {
+        heading: "2. Making Stripe Checkout State Predictable",
+        body: "Payment integrations fail most often at the handoff between client redirects and database confirmation. Treating a booking as 'pending' until payment confirmation is verified ensures learners never lose a reserved slot and mentors never see unpaid bookings marked as confirmed. Clear loading, success, and cancellation states also reduce user anxiety during checkout.",
+      },
+      {
+        heading: "3. Designing Dashboards for Daily Clarity",
+        body: "A dashboard should answer two questions within three seconds: what needs attention right now, and what action comes next? Grouping upcoming sessions, payment status, and quick actions into scannable cards made both the learner and mentor experiences fast on mobile and desktop alike.",
+      },
+    ],
+    keyTakeaway:
+      "Centralize role authorization early and model payment states explicitly in your database—clean state transitions prevent 90% of marketplace edge-case bugs.",
+    relatedSlugs: [
+      "bazardor-booknook-search-state-ux",
+      "content-strategy-conversion-engineering",
+    ],
+  },
+  {
+    id: "bazardor-booknook-search-state-ux",
+    slug: "bazardor-booknook-search-state-ux",
+    category: "Full-Stack Engineering",
+    title:
+      "Fast Search, Clean State, and MongoDB Modeling: Engineering Bazar Dor & BookNook",
+    metaDescription:
+      "How intentional MongoDB schema design and lightweight client filtering create instant search and borrowing workflows in modern web apps.",
+    excerpt:
+      "Users judge a directory or catalog app within seconds by how fast search responds and how clear availability looks. These engineering choices shaped both Bazar Dor and BookNook.",
+    publishedAt: "November 12, 2026",
+    readTime: "5 min read",
+    tags: ["MongoDB", "React State", "System Design", "UX Engineering"],
+    sections: [
+      {
+        heading: "1. Designing Schemas Around Real User Queries",
+        body: "In BookNook, readers care first about whether a book is available to borrow right now; in Bazar Dor, shoppers care about today's price versus yesterday's price. Modeling those exact fields cleanly in MongoDB—rather than computing heavy joins on every page load—keeps API responses lean and predictable.",
+      },
+      {
+        heading: "2. Sub-50ms Filtering Without Heavy State Libraries",
+        body: "For catalog and commodity lists that are already loaded for the active view, derived filtering in React with memoized search queries delivers instant visual feedback on every keystroke. Avoiding unnecessary network round-trips for basic text filtering makes the interface feel native even on slower mobile connections.",
+      },
+      {
+        heading: "3. Preventing Friction in Multi-Step User Actions",
+        body: "Borrowing a book or comparing district-level prices should never require five page reloads. Keeping action feedback inline—updating availability badges immediately and validating inputs before submission—builds user trust and lowers drop-off.",
+      },
+    ],
+    keyTakeaway:
+      "Shape your database documents around the questions users ask most frequently, and keep client state derived rather than duplicated.",
+    relatedSlugs: [
+      "mentorlagbe-role-dashboards-stripe",
+      "technical-seo-nextjs-app-router",
+    ],
   },
   {
     id: "technical-seo-nextjs-app-router",
     slug: "technical-seo-nextjs-app-router",
+    category: "Digital Marketing & SEO",
     title:
-      "The Zero-Crawl-Budget Waste Guide to Next.js App Router Technical SEO",
+      "Technical SEO for Next.js Developers: How Code Architecture Drives Organic Search",
+    metaDescription:
+      "An actionable guide to semantic HTML, metadata generation, and Core Web Vitals optimization for Next.js applications.",
     excerpt:
-      "An in-depth guide on handling dynamic OpenGraph images, schema.org JSON-LD generation, self-referencing canonical tags, and lightning-fast sitemaps in Next.js.",
-    date: "Late 2026",
-    readTime: "9 min read",
-    tags: ["Technical SEO", "App Router", "Schema", "Core Web Vitals"],
-    status: "In Progress",
+      "Great content still struggles to rank if search crawlers hit slow rendering, missing metadata, or layout shifts. Here is how technical SEO and frontend engineering reinforce each other.",
+    publishedAt: "November 4, 2026",
+    readTime: "7 min read",
+    tags: ["Technical SEO", "Core Web Vitals", "Next.js", "Search Growth"],
+    sections: [
+      {
+        heading: "1. Server-Rendered Content Beats Client-Only Skeletons",
+        body: "Search engines index clean, server-rendered HTML far more reliably than pages that hide primary headings and body copy behind client-side loading spinners. Using Next.js App Router server components for core page structure guarantees crawlers and link previews see complete, meaningful content immediately.",
+      },
+      {
+        heading: "2. Core Web Vitals Are User Experience Metrics First",
+        body: "Largest Contentful Paint (LCP), Interaction to Next Paint (INP), and Cumulative Layout Shift (CLS) are not just ranking signals—they measure whether a visitor stays or bounces. Defining explicit image dimensions, prioritizing above-the-fold assets, and keeping client JavaScript focused directly improves both search visibility and engagement.",
+      },
+      {
+        heading: "3. Semantic Hierarchy & Descriptive Metadata",
+        body: "Every indexable route deserves a single clear H1, logical H2/H3 section headings, descriptive alt attributes, and unique title/description metadata aligned with real user search intent. Clean information architecture helps both search engines and human readers understand authority at a glance.",
+      },
+    ],
+    keyTakeaway:
+      "Treat Technical SEO as part of your component architecture—fast rendering, semantic headings, and zero layout shift compound organic growth over time.",
+    relatedSlugs: [
+      "content-strategy-conversion-engineering",
+      "bazardor-booknook-search-state-ux",
+    ],
   },
   {
-    id: "mongo-nextjs-better-auth",
-    slug: "mongo-nextjs-better-auth",
+    id: "content-strategy-conversion-engineering",
+    slug: "content-strategy-conversion-engineering",
+    category: "Digital Marketing & SEO",
     title:
-      "Building Secure, Frictionless Auth in Modern Next.js with Better Auth & MongoDB",
+      "Where Content Strategy Meets Web Engineering: Turning Visitors into Clients",
+    metaDescription:
+      "Lessons from managing 60+ content websites applied to modern web apps—how clarity, trust signals, and page speed drive conversions.",
     excerpt:
-      "Ditching legacy auth boilerplate. A breakdown of session token lifecycle, cookie security flags, and role-based route middleware that keeps your users logged in without performance hits.",
-    date: "Late 2026",
+      "Having managed content and organic growth across 60+ websites before transitioning into full-stack engineering, I see the same conversion bottlenecks repeatedly. Here is how to fix them at the product level.",
+    publishedAt: "October 26, 2026",
     readTime: "6 min read",
-    tags: ["Better Auth", "MongoDB", "Security", "TypeScript"],
-    status: "Case Study Coming Soon",
+    tags: [
+      "Content Strategy",
+      "Digital Marketing",
+      "CRO",
+      "Authority Building",
+    ],
+    sections: [
+      {
+        heading: "1. Answer Intent Above the Fold",
+        body: "Visitors arriving from LinkedIn, search, or social channels decide within five seconds whether a page is relevant to them. Pairing a specific value proposition with concrete proof—live demos, real metrics, or clear next steps—outperforms vague buzzwords every time.",
+      },
+      {
+        heading: "2. Build Trust Through Specificity, Not Hype",
+        body: "Across dozens of niche sites in health, sports, and consumer guides, articles that demonstrated real hands-on experience consistently earned higher engagement and repeat traffic than generic summaries. The same principle applies to developer portfolios and SaaS landing pages: show how a system works and why decisions were made.",
+      },
+      {
+        heading: "3. Friction-Free Conversion Paths",
+        body: "Whether a reader wants to book a call, download a resume, or explore a live project, the path from reading an insight to taking action should be one click away. Consistent visual hierarchy and responsive mobile layouts turn passive readers into qualified leads.",
+      },
+    ],
+    keyTakeaway:
+      "Traffic only matters when paired with clarity and trust—combine helpful, experience-backed content with fast, friction-free UI.",
+    relatedSlugs: [
+      "technical-seo-nextjs-app-router",
+      "mentorlagbe-role-dashboards-stripe",
+    ],
   },
 ];
 
