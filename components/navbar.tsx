@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ArrowUpRight, MessageSquare, Download } from "lucide-react";
+import { Menu, X, MessageSquare, Download } from "lucide-react";
 import { personalInfo } from "@/data/portfolio-data";
 import ThemeToggle from "@/components/theme-toggle";
 
@@ -47,41 +47,52 @@ export default function Navbar() {
     <header className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 pt-3 sm:pt-4 transition-all duration-300">
       <nav
         aria-label="Main Navigation"
-        className={`w-full max-w-6xl transition-all duration-300 rounded-2xl ${
+        className={`w-full max-w-6xl overflow-hidden transition-all duration-300 rounded-2xl ${
           scrolled
-            ? "glass-nav shadow-lg shadow-black/5 dark:shadow-sky-950/30 py-2.5 px-4 sm:px-6"
-            : "bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800/80 py-3 px-4 sm:px-6 shadow-sm"
+            ? "glass-nav shadow-lg shadow-black/5 dark:shadow-emerald-950/30 py-2 px-3.5 sm:px-5"
+            : "glass-nav py-2.5 px-3.5 sm:px-5 shadow-sm"
         }`}
       >
-        <div className="flex items-center justify-between">
-          {/* Brand Signature Logo */}
+        <div className="flex items-center justify-between gap-2 lg:gap-4 min-w-0">
+          {/* Prominent Logo + Vertical Divider + Stacked Roles */}
           <Link
             href="/"
-            className="flex items-center gap-3 group focus:outline-none"
+            className="flex items-center gap-3 shrink-0 group focus:outline-none"
             aria-label="Joy Soren - Home"
           >
-            <div className="flex items-center overflow-hidden transition-transform duration-300 group-hover:scale-105">
+            <div className="flex items-center py-0.5 rounded-xl transition-transform duration-300 group-hover:scale-105">
               <Image
                 src="/logo.png"
                 alt="Joy Soren Signature Logo"
-                width={140}
-                height={48}
+                width={240}
+                height={80}
                 priority
-                className="h-11 md:h-12 w-auto object-contain filter drop-shadow-sm dark:drop-shadow-[0_0_8px_rgba(244,63,94,0.35)]"
+                className="h-14 sm:h-16 md:h-[70px] w-auto max-w-[175px] sm:max-w-[205px] object-contain filter drop-shadow-sm dark:drop-shadow-[0_0_12px_rgba(16,185,129,0.32)]"
               />
             </div>
-            <span className="hidden lg:inline-block font-mono text-xs text-slate-500 dark:text-slate-400 border-l border-slate-200 dark:border-slate-800 pl-3">
-              Full-Stack &bull; CRO &bull; SEO
-            </span>
+
+            <span
+              aria-hidden="true"
+              className="hidden lg:block h-8 w-[1.5px] rounded-full bg-emerald-600/45 dark:bg-emerald-400/45"
+            />
+
+            <div className="hidden lg:flex flex-col justify-center leading-tight whitespace-nowrap">
+              <span className="text-[11px] font-bold tracking-tight text-slate-900 dark:text-slate-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                Full Stack Developer
+              </span>
+              <span className="text-[11px] font-medium tracking-tight text-slate-600 dark:text-slate-300">
+                Digital Marketer
+              </span>
+            </div>
           </Link>
 
           {/* Desktop Navigation Links */}
-          <div className="hidden md:flex items-center space-x-1 lg:space-x-1.5">
+          <div className="hidden md:flex items-center gap-0.5 lg:gap-1 min-w-0">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="px-3 py-1.5 text-xs lg:text-sm font-semibold text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-slate-50 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors"
+                className="px-2.5 xl:px-3 py-1.5 text-xs lg:text-sm font-semibold text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-slate-50 rounded-lg hover:bg-white/70 dark:hover:bg-slate-800/70 transition-colors whitespace-nowrap"
               >
                 {link.name}
               </a>
@@ -89,19 +100,17 @@ export default function Navbar() {
           </div>
 
           {/* Right Action Controls */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            {/* Dedicated High-Contrast Smooth Theme Toggle */}
+          <div className="flex items-center gap-2 shrink-0">
             <ThemeToggle />
 
-            {/* Glowing Action Buttons */}
-            <div className="hidden sm:flex items-center gap-2">
+            <div className="hidden sm:flex items-center gap-2 shrink-0">
               <a
                 href="/resume.pdf"
                 download="Joy-Soren-Resume.pdf"
                 onClick={handleDownloadCV}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-slate-800 dark:text-slate-200 bg-white/80 hover:bg-white dark:bg-slate-800/80 dark:hover:bg-slate-700/80 border border-slate-200/90 dark:border-slate-700/80 rounded-xl shadow-sm transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                className="gloss-sheen-sweep inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-slate-800 dark:text-slate-100 bg-white/85 hover:bg-white dark:bg-slate-800/85 dark:hover:bg-slate-700/85 border border-slate-200/90 dark:border-slate-700/80 rounded-xl shadow-sm transition-all duration-200 hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
               >
-                <Download className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
+                <Download className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                 <span>Download CV</span>
               </a>
 
@@ -109,9 +118,9 @@ export default function Navbar() {
                 href={personalInfo.whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-white bg-sky-600 hover:bg-sky-500 border border-sky-500/30 rounded-xl transition-all duration-200 shadow-md shadow-sky-500/25 hover:-translate-y-0.5"
+                className="gloss-sheen-sweep inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white dark:text-slate-950 bg-emerald-600 hover:bg-emerald-500 dark:bg-emerald-400 dark:hover:bg-emerald-300 border border-emerald-500/30 rounded-xl transition-all duration-200 shadow-md shadow-emerald-500/25 hover:-translate-y-0.5 whitespace-nowrap"
               >
-                <MessageSquare className="w-3.5 h-3.5" />
+                <MessageSquare className="w-3.5 h-3.5 shrink-0" />
                 <span>Let&apos;s Talk</span>
               </a>
             </div>
@@ -120,10 +129,14 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 md:hidden text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/50"
+              className="p-2 md:hidden text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/50"
               aria-label="Toggle Mobile Menu"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? (
+                <X className="w-5 h-5" />
+              ) : (
+                <Menu className="w-5 h-5" />
+              )}
             </button>
           </div>
         </div>
@@ -144,7 +157,7 @@ export default function Navbar() {
                     key={link.name}
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="px-3 py-2 text-sm font-semibold text-slate-800 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-lg transition-colors"
+                    className="px-3 py-2 text-sm font-semibold text-slate-800 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/60 rounded-lg transition-colors"
                   >
                     {link.name}
                   </a>
@@ -158,14 +171,14 @@ export default function Navbar() {
                   onClick={handleDownloadCV}
                   className="flex items-center justify-center gap-2 py-2 text-sm font-bold text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl"
                 >
-                  <Download className="w-4 h-4 text-sky-600 dark:text-sky-400" />
+                  <Download className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   <span>Download CV</span>
                 </a>
                 <a
                   href={personalInfo.whatsappLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 py-2 text-sm font-bold text-white bg-sky-600 hover:bg-sky-500 rounded-xl shadow-md shadow-sky-500/25"
+                  className="flex items-center justify-center gap-2 py-2 text-sm font-bold text-white dark:text-slate-950 bg-emerald-600 hover:bg-emerald-500 dark:bg-emerald-400 dark:hover:bg-emerald-300 rounded-xl shadow-md shadow-emerald-500/25"
                 >
                   <MessageSquare className="w-4 h-4" />
                   <span>WhatsApp Joy</span>
