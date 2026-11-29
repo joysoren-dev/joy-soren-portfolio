@@ -116,7 +116,7 @@ export default function Projects() {
                       {project.category}
                     </span>
                     {project.bengaliName && (
-                      <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-800 dark:text-sky-300 border border-sky-500/20">
+                      <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-teal-500/10 dark:bg-teal-400/15 text-teal-800 dark:text-teal-300 border border-teal-500/25">
                         {project.bengaliName}
                       </span>
                     )}
