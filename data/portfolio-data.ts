@@ -299,6 +299,7 @@ export interface ProjectData {
   tech: string[];
   stats: { label: string; value: string }[];
   github: string;
+  serverGithub?: string;
   live: string;
   previewUrl: string;
   image: string;
@@ -306,6 +307,43 @@ export interface ProjectData {
 }
 
 export const projectsData: ProjectData[] = [
+  {
+    id: "pixelmart",
+    name: "PixelMart",
+    bengaliName: "পিক্সেলমার্ট",
+    tagline:
+      "Multi-Vendor Digital Asset Marketplace with Stripe & AI-Assisted Discovery",
+    category: "Full-Stack Next.js • Marketplace • Stripe & Gemini AI",
+    overview:
+      "A decoupled multi-vendor digital product marketplace for UI kits, Next.js starters, and print/packaging templates featuring role-based dashboards, Stripe checkout, Better Auth, and Gemini AI Finder.",
+    highlights: [
+      "Role-based buyer, seller, and admin dashboards with cart and checkout flow.",
+      "Decoupled client and server repositories supporting synchronized auth and payment workflows.",
+      "Gemini AI Finder, App Router metadata/favicon setup, and light/dark theme support.",
+    ],
+    architectureNotes:
+      "Split into pixelmart-client (Next.js App Router UI on Vercel) and pixelmart-server (backend APIs, Better Auth, and Stripe payment processing).",
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Stripe",
+      "Better Auth",
+      "Gemini AI",
+    ],
+    stats: [
+      { label: "Seller Net", value: "90%" },
+      { label: "Platform Fee", value: "10%" },
+      { label: "Architecture", value: "App Router" },
+    ],
+    github: "https://github.com/joysoren-dev/pixelmart-client",
+    serverGithub: "https://github.com/joysoren-dev/pixelmart-server",
+    live: "https://pixelmart-client-gamma.vercel.app/",
+    previewUrl: "https://pixelmart-client-gamma.vercel.app/",
+    image: "/pixelmart.png",
+    featured: true,
+  },
   {
     id: "mentor-lagbe",
     name: "MentorLagbe",
@@ -327,6 +365,7 @@ export const projectsData: ProjectData[] = [
       { label: "Architecture", value: "App Router" },
     ],
     github: "https://github.com/joysoren-dev/mentorlagbe-client",
+    serverGithub: "https://github.com/joysoren-dev/mentorlagbe-server",
     live: "https://mentorlagbe-client-eight-phi.vercel.app/",
     previewUrl: "https://mentorlagbe-client-eight-phi.vercel.app/",
     image: "/mentor-lagbe.png",
@@ -353,6 +392,7 @@ export const projectsData: ProjectData[] = [
       { label: "Status", value: "Featured" },
     ],
     github: "https://github.com/joysoren-dev/booknook-client",
+    serverGithub: "https://github.com/joysoren-dev/booknook-server",
     live: "https://booknook-client-gamma.vercel.app/",
     previewUrl: "https://booknook-client-gamma.vercel.app/",
     image: "/booknook.png",

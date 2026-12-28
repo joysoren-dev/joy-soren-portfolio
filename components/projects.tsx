@@ -10,6 +10,7 @@ import {
   ArrowUpRight,
   ExternalLink,
   Globe,
+  Server,
 } from "lucide-react";
 import { projectsData } from "@/data/portfolio-data";
 
@@ -86,7 +87,7 @@ export default function Projects() {
                       width={1280}
                       height={800}
                       className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover/img:scale-105"
-                      priority={index < 2}
+                      priority={index === 0}
                     />
 
                     <div className="absolute inset-0 bg-slate-950/45 opacity-0 group-hover/img:opacity-100 backdrop-blur-[2px] transition-opacity duration-300 flex items-center justify-center">
@@ -174,16 +175,30 @@ export default function Projects() {
 
               {/* Footer Links & Stats */}
               <div className="flex flex-wrap items-center justify-between gap-3 pt-4 mt-5 border-t border-slate-200/80 dark:border-slate-700/80">
-                <div className="flex items-center gap-2.5">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 hover:opacity-90 transition-opacity shadow-sm"
-                  >
-                    <FolderGit2 className="w-3.5 h-3.5" />
-                    <span>Code</span>
-                  </a>
+                <div className="flex flex-wrap items-center gap-2">
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 hover:opacity-90 transition-opacity shadow-sm"
+                    >
+                      <FolderGit2 className="w-3.5 h-3.5" />
+                      <span>Client</span>
+                    </a>
+                  )}
+
+                  {project.serverGithub && (
+                    <a
+                      href={project.serverGithub}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-100 border border-slate-700 hover:opacity-90 transition-opacity shadow-sm"
+                    >
+                      <Server className="w-3.5 h-3.5" />
+                      <span>Server</span>
+                    </a>
+                  )}
 
                   <a
                     href={project.live}
